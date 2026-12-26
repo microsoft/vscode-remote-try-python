@@ -44,7 +44,7 @@ Follow these steps to open this sample in a container using the VS Code Dev Cont
 
 This sample uses the managed Dev Container image for Python 3.15 on Debian 13 (Trixie) and Flask 3.1.3.
 The container installs [requirements.txt](requirements.txt) automatically.
-Package installation uses PyPI by default. To use another index, set `PIP_INDEX_URL` to a URL reachable from the container before opening the repository in VS Code. For an index running on the host, use `https://host.docker.internal:<port>/simple/` instead of `localhost`. Its TLS certificate must be valid for `host.docker.internal`, and its issuing CA must be trusted by the container.
+Package installation uses PyPI by default. To use another index, set `DEVCONTAINER_PIP_INDEX_URL` to a URL reachable from the container before opening the repository in VS Code. For an index running on the host, use `https://host.docker.internal:<port>/simple/` instead of `localhost`. Its TLS certificate must be valid for `host.docker.internal`, and its issuing CA must be trusted by the container.
 The managed image supports AMD64 and ARM64 hosts and receives tool and operating system updates from Microsoft Artifact Registry.
 Run `python -m pip check` to check dependencies and `python -m flask run --port 9000` to start the sample.
 
