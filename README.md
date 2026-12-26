@@ -44,6 +44,7 @@ Follow these steps to open this sample in a container using the VS Code Dev Cont
 
 This sample uses Python 3.15 on Alpine Linux 3.25 and Flask 3.1.3.
 The container installs [requirements.txt](requirements.txt) automatically.
+Package installation uses `PIP_INDEX_URL` from the local environment when set, and otherwise uses PyPI.
 Run `python -m pip check` to check dependencies and `python -m flask run --port 9000` to start the sample.
 
 Once you have this sample opened, you'll be able to work with it like you would locally.

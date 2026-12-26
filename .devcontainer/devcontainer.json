@@ -4,11 +4,18 @@
 	"name": "Python 3",
 	"build": {
 		"dockerfile": "Dockerfile",
-		"context": "."
+		"context": ".",
+		"args": {
+			"PIP_INDEX_URL": "${localEnv:PIP_INDEX_URL}"
+		}
 	},
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
+
+	"containerEnv": {
+		"PIP_INDEX_URL": "${localEnv:PIP_INDEX_URL}"
+	},
 
 	// Configure tool-specific properties.
 	"customizations": {
