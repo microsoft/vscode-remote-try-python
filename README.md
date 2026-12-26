@@ -88,12 +88,11 @@ Some things to try:
    - Modify the `"onAutoForward"` attribute in your `portsAttributes` from `"notify"` to `"openBrowser"`.
    - Press <kbd>F1</kbd> and select the **Dev Containers: Rebuild Container** or **Codespaces: Rebuild Container** command so the modifications are picked up.  
 
-5. **Install Node.js using a Dev Container Feature:**
-   - Press <kbd>F1</kbd> and select the **Dev Containers: Configure Container Features...** or **Codespaces: Configure Container Features...** command.
-   - Type "node" in the text box at the top.
-   - Check the check box next to "Node.js (via nvm) and yarn" (published by devcontainers) 
-   - Click OK
+5. **Install Node.js using Alpine packages:**
+   - Open `.devcontainer/Dockerfile`.
+   - Add `nodejs` and `npm` to the `apk add --no-cache` package list.
    - Press <kbd>F1</kbd> and select the **Dev Containers: Rebuild Container** or **Codespaces: Rebuild Container** command so the modifications are picked up.
+   - Run `node --version` and `npm --version` to confirm Node.js 24.23.0 or newer and npm 11.21.3 or newer.
 
 ### More samples
 
