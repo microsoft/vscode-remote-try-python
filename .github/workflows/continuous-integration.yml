@@ -1,0 +1,33 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dev-container:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and validate Dev Container
+        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3.1900000450
+        with:
+          push: never
+          runCmd: |
+            set -eu
+            test "$(id -un)" = "vscode"
+            test "$(getent passwd vscode | cut -d: -f7)" = "/bin/bash"
+            python --version
+            python -m pip check
+            git --version
+            ssh -V
+            sudo -n true
+            python -c 'from app import app; response = app.test_client().get("/"); assert response.status_code == 200; assert b"VS Code can do that?" in response.data'

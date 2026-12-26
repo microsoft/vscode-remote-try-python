@@ -2,11 +2,18 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/python
 {
 	"name": "Python 3",
-	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/devcontainers/python:3-3.14-trixie",
+	"image": "mcr.microsoft.com/devcontainers/python:3-3.15-trixie",
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
+
+	"remoteEnv": {
+		"PIP_INDEX_URL": "${localEnv:DEVCONTAINER_PIP_INDEX_URL}"
+	},
+
+	"runArgs": [
+		"--add-host=host.docker.internal:host-gateway"
+	],
 
 	// Configure tool-specific properties.
 	"customizations": {
@@ -14,6 +21,7 @@
 		"vscode": {
 			"settings": {},
 			"extensions": [
+				"ms-python.python",
 				"streetsidesoftware.code-spell-checker"
 			]
 		}
@@ -32,8 +40,7 @@
 	},
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "pip3 install -r requirements.txt"
+	"postCreateCommand": "python -m pip install --user -r requirements.txt",
 
-	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-	// "remoteUser": "root"
+	"remoteUser": "vscode"
 }

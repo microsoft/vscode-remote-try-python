@@ -42,8 +42,10 @@ Follow these steps to open this sample in a container using the VS Code Dev Cont
 
 ### Toolchain
 
-This sample uses Python 3.14 on Debian 13 (Trixie) and Flask 3.1.3.
+This sample uses the managed Dev Container image for Python 3.15 on Debian 13 (Trixie) and Flask 3.1.3.
 The container installs [requirements.txt](requirements.txt) automatically.
+Package installation uses PyPI by default. To use another index, set `DEVCONTAINER_PIP_INDEX_URL` to a URL reachable from the container before opening the repository in VS Code. For an index running on the host, use `https://host.docker.internal:<port>/simple/` instead of `localhost`. Its TLS certificate must be valid for `host.docker.internal`, and its issuing CA must be trusted by the container.
+The managed image supports AMD64 and ARM64 hosts and receives tool and operating system updates from Microsoft Artifact Registry.
 Run `python -m pip check` to check dependencies and `python -m flask run --port 9000` to start the sample.
 
 Once you have this sample opened, you'll be able to work with it like you would locally.
@@ -54,7 +56,7 @@ Some things to try:
    - Open `app.py`
    - Try adding some code and check out the language features.
    - Make a spelling mistake and notice it is detected. The [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) extension was automatically installed because it is referenced in `.devcontainer/devcontainer.json`.
-   - Also notice that utilities like `pylint` and the [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) extension are installed. Tools are installed in the `mcr.microsoft.com/devcontainers/python` image and Dev Container settings and metadata are automatically picked up from [image labels](https://containers.dev/implementors/reference/#labels).
+   - Also notice that Bash, Git, OpenSSH, `sudo`, and Python tooling are provided by the managed Dev Container image. The [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) extension is installed automatically because it is listed in `.devcontainer/devcontainer.json`.
 
 
 2. **Terminal:** 
@@ -90,8 +92,8 @@ Some things to try:
 5. **Install Node.js using a Dev Container Feature:**
    - Press <kbd>F1</kbd> and select the **Dev Containers: Configure Container Features...** or **Codespaces: Configure Container Features...** command.
    - Type "node" in the text box at the top.
-   - Check the check box next to "Node.js (via nvm) and yarn" (published by devcontainers) 
-   - Click OK
+   - Check the check box next to "Node.js (via nvm), npm and yarn" (published by devcontainers).
+   - Click OK.
    - Press <kbd>F1</kbd> and select the **Dev Containers: Rebuild Container** or **Codespaces: Rebuild Container** command so the modifications are picked up.
 
 ### More samples
