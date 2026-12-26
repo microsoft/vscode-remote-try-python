@@ -45,7 +45,7 @@ Follow these steps to open this sample in a container using the VS Code Dev Cont
 This sample uses Python 3.15 on Alpine Linux 3.25 and Flask 3.1.3.
 The container installs [requirements.txt](requirements.txt) automatically.
 Package installation uses PyPI by default. To use another index, set `PIP_INDEX_URL` to a URL reachable from the container before opening the repository in VS Code. For an index running on the host, use `https://host.docker.internal:<port>/simple/` instead of `localhost`. Its TLS certificate must be valid for `host.docker.internal`, and its issuing CA must be trusted by the container. Build credentials are passed with a BuildKit secret rather than stored in the image.
-Because VS Code Server does not support Alpine on ARM64, this configuration uses `linux/amd64`. ARM64 hosts must enable Docker's amd64 emulation.
+Docker selects the native image architecture on AMD64 and ARM64 hosts.
 Run `python -m pip check` to check dependencies and `python -m flask run --port 9000` to start the sample.
 
 Once you have this sample opened, you'll be able to work with it like you would locally.

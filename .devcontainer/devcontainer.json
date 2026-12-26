@@ -6,7 +6,6 @@
 		"dockerfile": "Dockerfile",
 		"context": ".",
 		"options": [
-			"--platform=linux/amd64",
 			"--add-host=host.docker.internal=host-gateway",
 			"--secret=id=pip_index_url,env=PIP_INDEX_URL"
 		]
@@ -20,7 +19,6 @@
 	},
 
 	"runArgs": [
-		"--platform=linux/amd64",
 		"--add-host=host.docker.internal:host-gateway"
 	],
 
