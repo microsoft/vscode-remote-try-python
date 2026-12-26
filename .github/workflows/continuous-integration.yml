@@ -26,6 +26,7 @@ jobs:
           runCmd: |
             set -eu
             test "$(id -un)" = "vscode"
+            test "$(uname -m)" = "x86_64"
             apk info -e libgcc
             apk info -e libstdc++
             python --version

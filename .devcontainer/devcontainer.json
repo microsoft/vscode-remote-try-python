@@ -5,17 +5,24 @@
 	"build": {
 		"dockerfile": "Dockerfile",
 		"context": ".",
-		"args": {
-			"PIP_INDEX_URL": "${localEnv:PIP_INDEX_URL}"
-		}
+		"options": [
+			"--platform=linux/amd64",
+			"--add-host=host.docker.internal=host-gateway",
+			"--secret=id=pip_index_url,env=DEVCONTAINER_PIP_INDEX_URL"
+		]
 	},
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
 
-	"containerEnv": {
-		"PIP_INDEX_URL": "${localEnv:PIP_INDEX_URL}"
+	"remoteEnv": {
+		"PIP_INDEX_URL": "${localEnv:DEVCONTAINER_PIP_INDEX_URL}"
 	},
+
+	"runArgs": [
+		"--platform=linux/amd64",
+		"--add-host=host.docker.internal:host-gateway"
+	],
 
 	// Configure tool-specific properties.
 	"customizations": {
