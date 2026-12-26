@@ -9,23 +9,14 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
-  - package-ecosystem: "docker"
-    directory: "/.devcontainer"
+  - package-ecosystem: "devcontainers"
+    directory: "/"
     schedule:
       interval: "weekly"
     cooldown:
       default-days: 7
     groups:
       devcontainer:
-        patterns: ["*"]
-  - package-ecosystem: "pip"
-    directory: "/.devcontainer"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    groups:
-      devcontainer-python:
         patterns: ["*"]
   - package-ecosystem: "pip"
     directory: "/"
