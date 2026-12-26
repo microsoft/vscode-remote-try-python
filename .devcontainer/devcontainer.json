@@ -8,7 +8,7 @@
 		"options": [
 			"--platform=linux/amd64",
 			"--add-host=host.docker.internal=host-gateway",
-			"--secret=id=pip_index_url,env=DEVCONTAINER_PIP_INDEX_URL"
+			"--secret=id=pip_index_url,env=PIP_INDEX_URL"
 		]
 	},
 
@@ -16,7 +16,7 @@
 	// "features": {},
 
 	"remoteEnv": {
-		"PIP_INDEX_URL": "${localEnv:DEVCONTAINER_PIP_INDEX_URL}"
+		"PIP_INDEX_URL": "${localEnv:PIP_INDEX_URL}"
 	},
 
 	"runArgs": [
