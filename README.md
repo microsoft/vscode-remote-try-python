@@ -57,7 +57,7 @@ Some things to try:
    - Open `app.py`
    - Try adding some code and check out the language features.
    - Make a spelling mistake and notice it is detected. The [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) extension was automatically installed because it is referenced in `.devcontainer/devcontainer.json`.
-   - Also notice that Git, OpenSSH, and `sudo` are installed by the Dev Container Dockerfile. The [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) extension is installed automatically because it is listed in `.devcontainer/devcontainer.json`.
+   - Also notice that Bash, Git, OpenSSH, and `sudo` are installed by the Dev Container Dockerfile. Bash is the default terminal shell so that VS Code shell integration is available. The [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) extension is installed automatically because it is listed in `.devcontainer/devcontainer.json`.
 
 
 2. **Terminal:** 
